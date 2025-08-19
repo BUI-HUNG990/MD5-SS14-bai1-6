@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+</head>
+<body>
+<div>
+    <h1>Login</h1>
+    <h3 th:text="${error}"></h3>
+    <form th:action="@{/login}" th:object="${loginDto}" method="post">
+
+        <div>
+            <label for="username">User Name</label>
+            <input type="text" id="username" th:field="*{username}" required>
+            <small th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></small>
+        </div>
+
+        <div>
+            <label for="password">Password</label>
+            <input type="password" id="password" th:field="*{password}" required>
+            <small th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></small>
+        </div>
+
+        <div>
+            <input type="submit" value="Login">
+        </div>
+
+    </form>
+</div>
+</body>
+</html>

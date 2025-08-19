@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>List Category</title>
+</head>
+<body>
+<h1>CATEGORY LIST</h1>
+
+<a th:href="@{/categories/add}">+ ADD CATEGORY</a>
+
+<table border="1" cellspacing="0" cellpadding="5">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Description</th>
+    </tr>
+
+    <tr th:each="c : ${categoryList}">
+        <td th:text="${c.id}"></td>
+        <td th:text="${c.categoryName}"></td>
+        <td th:text="${c.description}"></td>
+    </tr>
+</table>
+
+<a th:href="@{login/admin}">← Back to Page</a>
+</body>
+</html>

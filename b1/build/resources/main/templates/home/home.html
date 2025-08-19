@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>LIST PRODUCT</title>
+</head>
+<body>
+<h1>LIST PRODUCT</h1>
+
+<form th:action="@{/products}" method="get">
+    <input type="text" name="keyword"
+           th:value="${keyword}" placeholder="Search By Name"/>
+    <select name="categoryId">
+        <option value="" th:selected="${categoryId == null}">-- All Category --</option>
+        <option th:each="cat : ${categories}"
+                th:value="${cat.id}"
+                th:text="${cat.categoryName}"
+                th:selected="${categoryId == cat.id}"></option>
+    </select>
+    <button type="submit">Search</button>
+</form>
+
+<a th:href="@{/products/add}">+ ADD PRODUCT</a>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Stock</th>
+        <th>Category</th>
+        <th>Action</th>
+    </tr>
+    <tr th:each="p : ${products}">
+        <td th:text="${p.id}"></td>
+        <td th:text="${p.productName}"></td>
+        <td th:text="${p.price}"></td>
+        <td th:text="${p.stock}"></td>
+        <td th:text="${p.category.categoryName}"></td>
+        <td>
+            <a th:href="@{/products/edit/{id}(id=${p.id})}">Update</a>
+            <a th:href="@{/products/delete/{id}(id=${p.id})}"
+               onclick="return confirm('Bạn có chắc chắn muốn xóa?')">Delete</a>
+        </td>
+    </tr>
+</table>
+
+<a th:href="@{login/admin}">← Back to Page</a>
+</body>
+</html>
